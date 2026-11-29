@@ -1,0 +1,5 @@
+.env
+learn_llmapi/db/sessions.db
+
+__pycache__/
+*.py[cod]
