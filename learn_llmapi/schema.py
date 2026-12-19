@@ -2,6 +2,9 @@ from pydantic import BaseModel
 from datetime import date
 from enum import StrEnum
 
+class SessionRequest(BaseModel):
+    text: str
+
 class SessionType(StrEnum):
     gi ="gi"
     nogi="nogi"

@@ -1,4 +1,27 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends, HTTPException
+import sqlite3
+from ..schema import SessionRequest
+from ..db.db import get_db
+from ..db import queries
+from ..services.parser import structure_session
 #Routes to read and modify bjj sessions
 router = APIRouter(prefix="/sessions", tags=["sessions"])
 
+@router.get("/health")
+async def health_check():
+    return {"status": "ok"}
+
+@router.post("")
+async def add_session(body: SessionRequest, conn: sqlite3.Connection = Depends(get_db)):
+    if not body.text.strip():
+        raise HTTPException(status_code=422, detail="text must not be empty")
+    try:
+        entry = structure_session(body)
+    except :
+        raise HTTPException(status_code=502, detail="Could not parse the session")
+    id = queries.save_session(conn,entry,body.text)
+    return(queries.get_session(conn,id))
+
+@router.get("")
+async def get_session(id: int, conn:sqlite3.Connection = Depends(get_db)):
+    return(queries.get_session(conn,id))

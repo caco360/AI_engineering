@@ -1,19 +1,28 @@
-from openai import OpenAI
 from dotenv import load_dotenv
-import os
-from pydantic import BaseModel
+from fastapi import FastAPI
 
-load_dotenv()
-OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+from learn_llmapi.routes import sessions
+from .services.parser import structure_session
+from .schema import SessionRequest
+from .db.queries import save_session
+from .db.db import get_db, init_db
+from fastapi.testclient import TestClient
 
-client = OpenAI()
+init_db()
 
-response = client.responses.create(
-    model = "gpt-6-luna",
-    input=[{"role": "user", "content": "say bubbly bath fast ten times"}],
-    stream=True,
-)
-for event in response:
-    if event.type == "response.output_text.delta":
-        print(event.delta,end="", flush=True)
+app=FastAPI()
 
+app.include_router(sessions.router)
+
+with TestClient(app) as client:
+    # response = client.post(
+    #     "/sessions",
+    #     json={"text": "We worked on recovering from a passed guard(double leg, duck under..) then we did 6 5minutes rolls. my elbow was hurting less"},
+    # )
+    response = client.get(
+        "/sessions",
+        params={"id":5}
+    )
+    print(response.status_code)
+    print(response.json())
+    response.raise_for_status()

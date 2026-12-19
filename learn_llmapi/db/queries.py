@@ -19,7 +19,7 @@ def _entry_to_values(entry : SessionEntry)-> tuple:
     )
 
 def get_session(conn : sqlite3.Connection, session_id: int) -> dict| None:
-    row = conn.execute("SELECT  * FROM sessions WHERE id = ? ",(session_id)).fetchone()
+    row = conn.execute("SELECT  * FROM sessions WHERE id = ? ",(session_id,)).fetchone()
     return _row_to_dict(row)
 
 def save_session(conn : sqlite3.Connection, entry: SessionEntry, raw_text : str) -> int :
