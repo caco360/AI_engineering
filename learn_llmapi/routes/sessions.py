@@ -24,4 +24,7 @@ async def add_session(body: SessionRequest, conn: sqlite3.Connection = Depends(g
 
 @router.get("")
 async def get_session(id: int, conn:sqlite3.Connection = Depends(get_db)):
-    return(queries.get_session(conn,id))
+    session = queries.get_session(conn,id)
+    if session is None:
+        raise HTTPException(status_code=404,detail="session not found")
+    return(session)

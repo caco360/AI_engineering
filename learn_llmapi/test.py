@@ -21,7 +21,7 @@ with TestClient(app) as client:
     # )
     response = client.get(
         "/sessions",
-        params={"id":5}
+        params={"id":9}
     )
     print(response.status_code)
     print(response.json())
