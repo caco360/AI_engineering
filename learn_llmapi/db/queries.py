@@ -1,6 +1,7 @@
 import sqlite3
 from ..schema import SessionEntry
 import json
+from datetime import date
 
 def _row_to_dict(row: sqlite3.Row) -> dict | None:
     if row is None:
@@ -50,8 +51,8 @@ def update_session(conn : sqlite3.Connection, entry: SessionEntry, session_id: i
 
 def list_sessions(
     conn: sqlite3.Connection,
-    date_from: str | None = None,   # "YYYY-MM-DD"
-    date_to: str | None = None,     # "YYYY-MM-DD"
+    date_from: date | None = None,   # "YYYY-MM-DD"
+    date_to: date | None = None,     # "YYYY-MM-DD"
     limit: int = 50,
 ) -> list[dict]:
     query = "SELECT * FROM sessions"

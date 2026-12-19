@@ -20,9 +20,7 @@ with TestClient(app) as client:
     #     json={"text": "We worked on recovering from a passed guard(double leg, duck under..) then we did 6 5minutes rolls. my elbow was hurting less"},
     # )
     response = client.get(
-        "/sessions",
-        params={"id":9}
-    )
+        "/sessions")
     print(response.status_code)
     print(response.json())
     response.raise_for_status()
