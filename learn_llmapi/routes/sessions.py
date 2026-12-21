@@ -44,3 +44,13 @@ async def get_sessions( date_from: date | None = None,   # "YYYY-MM-DD"
     if sessions is None:
         raise HTTPException(status_code=404,detail="session not found")
     return(sessions)
+
+@router.delete("/{id}")
+async def delete_session(
+    id: int,
+    conn: sqlite3.Connection = Depends(get_db),
+):
+    deleted = queries.delete_session(conn, id)
+    if not deleted:
+        raise HTTPException(status_code=404, detail="session not found")
+    return {"detail": "session deleted"}

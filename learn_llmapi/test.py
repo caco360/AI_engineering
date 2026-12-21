@@ -15,9 +15,8 @@ app=FastAPI()
 app.include_router(sessions.router)
 
 with TestClient(app) as client:
-    response = client.post(
-        "/sessions",
-        json={"text": "yerterday We worked on recovering from a passed guard(double leg, duck under..) then we did 6 5minutes rolls. my elbow was hurting less. last workout before chritsmas"},
+    response = client.delete(
+        "/sessions/2",
     )
     # response = client.get(
     #     "/sessions",

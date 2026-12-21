@@ -76,6 +76,6 @@ def list_sessions(
     return [_row_to_dict(r) for r in rows]
 
 def delete_session(cur:sqlite3.Connection ,session_id: int)->bool:
-    cur.execute("DELETE FROM sessions WHERE id =?", (session_id,))
+    cursor =cur.execute("DELETE FROM sessions WHERE id =?", (session_id,))
     cur.commit()
-    return cur.rowcount > 0
+    return cursor.rowcount > 0
