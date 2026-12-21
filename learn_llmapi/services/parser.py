@@ -1,3 +1,6 @@
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
 from pydantic import ValidationError
 
 from ..config import OPENAI_API_KEY
@@ -7,13 +10,16 @@ from ..schema import SessionEntry, SessionRequest
 client = OpenAI(api_key=OPENAI_API_KEY)
 
 def llm_call(body:SessionRequest)->dict:
+    today = datetime.now(ZoneInfo("America/New_York")).strftime("%A, %Y-%m-%d")
+
     response = client.responses.parse(
             model="gpt-6-luna",
             input=[
                 {
                     "role": "system",
-                    "content": "You are a personal assistant for a jiujitsu practitioner, help with summarizing training sessions.",
-                },
+                    "content": ("You are a personal assistant for a jiujitsu practitioner, help with summarizing training sessions."
+                                f"Today is {today}. Resolve relative dates like 'yesterday' or 'last Monday' against today's date. If the user gives no date, use today's date."
+    )},
                 {"role": "user", "content": body.text},
             ],
             text_format=SessionEntry

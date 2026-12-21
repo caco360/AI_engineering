@@ -15,12 +15,13 @@ app=FastAPI()
 app.include_router(sessions.router)
 
 with TestClient(app) as client:
-    # response = client.post(
+    response = client.post(
+        "/sessions",
+        json={"text": "yerterday We worked on recovering from a passed guard(double leg, duck under..) then we did 6 5minutes rolls. my elbow was hurting less. last workout before chritsmas"},
+    )
+    # response = client.get(
     #     "/sessions",
-    #     json={"text": "We worked on recovering from a passed guard(double leg, duck under..) then we did 6 5minutes rolls. my elbow was hurting less"},
-    # )
-    response = client.get(
-        "/sessions")
+    #     params={"date_to":"2026-12-05"})
     print(response.status_code)
     print(response.json())
     response.raise_for_status()
