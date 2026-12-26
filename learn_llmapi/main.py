@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 
 from .db.db import init_db
-from .routes import sessions
+from .routes import ask, sessions
 
 init_db()
 
@@ -12,5 +12,6 @@ init_db()
 app=FastAPI()
 
 app.include_router(sessions.router)
+app.include_router(ask.router)
     
 

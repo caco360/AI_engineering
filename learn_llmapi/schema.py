@@ -19,3 +19,6 @@ class SessionEntry(BaseModel):
     weak_spots : list[str]=[]
     partners : list[str]=[]
     notes : str=""
+
+class AskRequest(BaseModel):
+    question: str
