@@ -4,4 +4,5 @@ openai==3.50.0
 pydantic==2.14.3
 python-dotenv==1.2.4
 tzdata==2026.6      # timezone data for zoneinfo on Windows
-httpx               # needed by fastapi.testclient (test.py)
+httpx               # used by fastapi.testclient (test.py) and the frontend
+streamlit==1.69.0   # frontend/app.py

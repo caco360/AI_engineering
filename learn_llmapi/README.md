@@ -31,6 +31,16 @@ uvicorn learn_llmapi.main:app --reload
 
 Then open the interactive API docs at http://127.0.0.1:8000/docs.
 
+### Frontend
+
+With the API running, start the Streamlit app in a second terminal (also from the repository root):
+
+```powershell
+streamlit run learn_llmapi/frontend/app.py
+```
+
+It opens at http://localhost:8501 and has three tabs: log a session, browse/edit/delete sessions, and chat with the coach. Chat history is shown on the page only; each question goes to `/ask` on its own.
+
 ## Endpoints
 
 | Method | Path | Description |
@@ -39,6 +49,7 @@ Then open the interactive API docs at http://127.0.0.1:8000/docs.
 | POST | `/sessions` | Log a session from free text: `{"text": "..."}` |
 | GET | `/sessions` | List sessions, optional `date_from` / `date_to` (`YYYY-MM-DD`) |
 | GET | `/sessions/{id}` | Get one session |
+| PUT | `/sessions/{id}` | Replace a session's fields (`SessionEntry` JSON body) |
 | DELETE | `/sessions/{id}` | Delete a session |
 | POST | `/ask` | Ask the coach a question: `{"question": "..."}`, returns `{"answer": "..."}` |
 
@@ -79,6 +90,8 @@ learn_llmapi/
 ├── db/
 │   ├── db.py          # connection + table creation
 │   └── queries.py     # SQL queries (CRUD + coach tools)
+├── frontend/
+│   └── app.py         # Streamlit UI (talks to the API over HTTP)
 └── test.py            # manual test script using FastAPI's TestClient
 ```
 

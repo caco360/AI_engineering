@@ -2,7 +2,7 @@ from datetime import date
 
 from fastapi import APIRouter, Depends, HTTPException
 import sqlite3
-from ..schema import SessionRequest
+from ..schema import SessionEntry, SessionRequest
 from ..db.db import get_db
 from ..db import queries
 from ..services.parser import structure_session
@@ -44,6 +44,13 @@ async def get_sessions( date_from: date | None = None,   # "YYYY-MM-DD"
     if sessions is None:
         raise HTTPException(status_code=404,detail="session not found")
     return(sessions)
+
+@router.put("/{id}")
+def update_session(id: int, entry: SessionEntry, conn: sqlite3.Connection = Depends(get_db)):
+    updated = queries.update_session(conn, entry, id)
+    if not updated:
+        raise HTTPException(status_code=404, detail="session not found")
+    return queries.get_session(conn, id)
 
 @router.delete("/{id}")
 async def delete_session(
